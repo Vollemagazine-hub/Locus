@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showImporter = false
+    @AppStorage(LocusTheme.storageKey) private var themeRaw = LocusThemeOption.teal.rawValue
     @State private var showPairOnDevice = false
     @State private var showNameEasterEgg = false
     @State private var tunnelIP = TunnelConfig.targetIP
@@ -102,10 +103,28 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                Section {
+                    Picker("Theme", selection: $themeRaw) {
+                        ForEach(LocusThemeOption.allCases) { option in
+                            Text(option.title).tag(option.rawValue)
+                        }
+                    }
+                } header: {
+                    Text("Appearance")
+                } footer: {
+                    Text("Farbe der Buttons und Akzente.")
+                }
+
+                Section("Community") {
+                    Link(destination: Branding.groupURL) {
+                        Label("Join \(Branding.groupHandle)", systemImage: "paperplane.fill")
+                    }
+                }
+
                 Section("About") {
                     LabeledContent("Version", value: appVersion)
                     LabeledContent("Engine", value: "idevice DVT location simulation")
-                    Text("Locus is free and open source (MIT). Location injection uses the MIT-licensed idevice FFI.")
+                    Text("\(Branding.appName) is based on Locus by ChrisMack32 (MIT license). Location injection uses the MIT-licensed idevice FFI.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

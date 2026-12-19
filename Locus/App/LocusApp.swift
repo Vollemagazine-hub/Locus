@@ -5,6 +5,7 @@ struct LocusApp: App {
     @StateObject private var session = SpoofSession()
     @StateObject private var pairing = PairingStore()
     @AppStorage(SetupGate.defaultsKey) private var setupComplete = false
+    @AppStorage(LocusTheme.storageKey) private var themeRaw = LocusThemeOption.teal.rawValue
 
     /// Map when setup finished, or when already paired outside this walkthrough.
     private var showMap: Bool {
@@ -26,6 +27,7 @@ struct LocusApp: App {
             .environmentObject(session)
             .environmentObject(pairing)
             .preferredColorScheme(.dark)
+            .id(themeRaw)
             .onOpenURL { url in
                 handleIncoming(url)
             }
